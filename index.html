@@ -2,8 +2,7 @@
 <html lang="id"><head>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7380272438548165" crossorigin="anonymous"></script>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PontiJodoh - Pasti Jalan!</title>
-<link rel="manifest" href="data:application/manifest+json,{%22name%22:%22PontiJodoh%22,%22display%22:%22standalone%22}">
+<title>PontiJodoh - Bermanfaat Buat Warga Pontianak</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{background:#0f0f0f;padding-bottom:85px;color:#fff}
@@ -13,61 +12,65 @@ body{background:#0f0f0f;padding-bottom:85px;color:#fff}
 .login input{width:100%;padding:13px;margin:8px 0;border:1px solid #ddd;border-radius:12px;font-size:16px}
 .btn-red{background:#ff2d55;color:#fff;border:none;padding:13px 18px;border-radius:22px;font-weight:bold;width:100%;font-size:16px}
 .btn-yellow{background:#ffd500;border:none;padding:11px 22px;border-radius:22px;font-weight:bold;font-size:15px;color:#000}
-.btn-paypal{background:#003087;color:#fff;border:none;padding:13px 18px;border-radius:22px;font-weight:bold;width:100%;font-size:16px}
 .card{background:#1a1a1a;margin:12px;border-radius:18px;padding:18px}
 .card p{font-size:14px;color:#ccc}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #333;font-size:11px;text-align:center}
 .nav div{flex:1}.nav .on{color:#ff2d55;font-weight:bold}
 .drama{display:flex;gap:12px;background:#1a1a1a;margin:12px;border-radius:16px;padding:12px;align-items:center}
 .drama img{width:90px;height:125px;object-fit:cover;border-radius:10px}
-.donasi img{width:100%;max-width:220px;border-radius:12px;margin:10px auto;display:block}
 .ads{background:#2a2a2a;border:1px dashed #555;border-radius:12px;padding:18px;text-align:center;color:#aaa;font-size:13px;margin:12px}
 .player{position:fixed;top:0;left:0;right:0;bottom:0;background:#000;z-index:999;display:none;flex-direction:column}
 .playerTop{background:#111;padding:14px;display:flex;justify-content:space-between}
 .playerTop button{background:#ff2d55;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:bold}
-.player video{width:100%;background:#000}
 .epBox{display:flex;gap:8px;overflow-x:auto;padding:12px;background:#111}
 .epBox button{background:#333;color:#fff;border:none;padding:8px 14px;border-radius:20px}
 .epBox button.on{background:#ff2d55}
+input.cari{width:100%;padding:12px;border-radius:20px;background:#222;color:#fff;border:1px solid #444}
 </style></head><body>
-<div class="top"><div><b>💛 PONTIJODOH</b><br><span style="font-size:12px">Pasti Jalan - Di Aplikasi Kita!</span></div><div style="text-align:right"><b id="koinTop">0</b> 🪙<br><span id="namaTop" style="font-size:13px">Belum Login</span></div></div>
+<div class="top"><div><b>💛 PONTIJODOH</b><br><span style="font-size:12px">Bermanfaat - Buat Warga Pontianak</span></div><div style="text-align:right"><b id="koinTop">0</b> 🪙<br><span id="namaTop" style="font-size:13px">Belum Login</span></div></div>
 
-<div id="pageLogin" class="login"><h2>Selamat Datang di PontiJodoh!</h2><p style="color:#666;font-size:14px;margin:8px 0">Nonton 65 Film, Pasti Jalan Di Aplikasi Kita!</p><input id="inNama" placeholder="Nama Kamu"><input id="inHP" placeholder="No HP / WA"><input id="inPaypal" placeholder="Email PayPal (Kalau Ada)"><button class="btn-red" onclick="login()">Masuk Sekarang ➜</button></div>
+<div id="pageLogin" class="login"><h2>Selamat Datang di PontiJodoh!</h2><p style="color:#666;font-size:14px;margin:8px 0">Loker • Harga Pasar • Jodoh • Jualan Warga • Video Bermanfaat</p><input id="inNama" placeholder="Nama Kamu"><input id="inHP" placeholder="No HP / WA"><button class="btn-red" onclick="login()">Lihat Isi Aplikasi ➜</button><p style="font-size:12px;color:#888;margin-top:10px">Gratis. Kami tidak minta PayPal / KTP / Password.</p><br><button class="btn-yellow" onclick="lihatDulu()">Lihat Dulu Tanpa Daftar →</button></div>
 
 <div id="pageHome" class="hidden">
-<div class="card"><h3>▶️ Nonton Iklan</h3><p>🪙 20 Koin = Rp 2 per iklan</p><br><button class="btn-yellow" style="width:100%" onclick="nonton()">▶️ Nonton Iklan</button></div>
-<div class="ads"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7380272438548165" data-ad-slot="1234567890" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script><br>IKLAN ADSENSE DISINI</div>
-<div class="card"><h3>💛 Dukung PontiJodoh</h3><p>Bantu biaya server lewat PayPal / DANA / QRIS!</p><br><button class="btn-yellow" style="width:100%" onclick="showTab('dukung')">💛 Dukung Kami</button></div>
-<div class="drama"><img src="https://image.tmdb.org/t/p/w533_and_h300_bestv2/uhOk2pBarbywiMOv8WRXPqFSO4N.jpg"><div style="flex:1"><b>1. Suamiku CEO Dingin, Tapi Sayang Aku</b><p>CEO • 45 Eps</p><button class="btn-yellow" style="margin-top:6px" onclick="playFilm(1,1)">▶ Nonton</button></div></div>
+<div class="card"><h3>💼 Loker Hari Ini - Pontianak</h3><p>✅ Jaga Toko - Pontianak Kota<br>✅ Kurir Motor - Sanggau<br>✅ Admin Online - Bisa dari Rumah</p></div>
+<div class="card"><h3>🥬 Harga Pasar Hari Ini</h3><p>🌾 Beras: Rp 14.000/kg<br>🌶️ Cabai: Rp 35.000/kg<br>🌴 Sawit: Cek Harga Terbaru</p></div>
+<div class="ads"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7380272438548165" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>
+<div class="card"><h3>▶️ Nonton Iklan</h3><p>🪙 1 Koin per iklan - Kumpul 1000 koin = Rp 1.000</p><br><button class="btn-yellow" style="width:100%" onclick="nonton()">▶️ Nonton Iklan</button></div>
+<div class="card"><h3>💛 Dukung PontiJodoh</h3><p>Bantu biaya server biar aplikasi tetap gratis buat semua. Makasih banyak!</p><br><button class="btn-yellow" style="width:100%" onclick="showTab('dukung')">💛 Dukung Kami</button></div>
+<div class="drama"><img src="https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=200"><div style="flex:1"><b>1. Video Bermanfaat Hari Ini</b><p>Info • Tips • Hiburan</p><button class="btn-yellow" style="margin-top:6px" onclick="playFilm(1,1)">▶ Nonton</button></div></div>
 </div>
 
-<div id="pageCuplikan" class="hidden"><div class="card"><h3>🎬 Cuplikan</h3><p>Pencet Nonton, video jalan di aplikasi kita!</p></div><div id="listCuplikan"></div></div>
-<div id="pageTemukan" class="hidden"><div class="card"><h3>🔍 Temukan - 65 Film</h3><input id="cariDrama" placeholder="Cari film..." oninput="renderFilms()" style="width:100%;padding:12px;border-radius:20px;background:#222;color:#fff;border:1px solid #444"></div><div id="listDrama"></div></div>
-<div id="pageHadiah" class="hidden"><div class="card"><h3>🎁 Hadiah</h3><p>Koin: <b id="koin2">0</b></p><br><button class="btn-red" onclick="tukar()">Tukarkan Semua</button></div><div class="card"><h3>✅ Check-in Harian</h3><button class="btn-yellow" onclick="klaim(20,'Check-in')">Check-in +20</button></div></div>
+<div id="pageCuplikan" class="hidden"><div class="card"><h3>🎬 Video Bermanfaat</h3><p>Pencet Nonton, video YouTube jalan di aplikasi!</p></div><div id="listCuplikan"></div></div>
+<div id="pageTemukan" class="hidden"><div class="card"><h3>🔍 Temukan</h3><input id="cariDrama" class="cari" placeholder="Cari video..." oninput="renderFilms()"></div><div id="listDrama"></div></div>
+<div id="pageHadiah" class="hidden"><div class="card"><h3>🎁 Hadiah</h3><p>Koin: <b id="koin2">0</b></p><br><button class="btn-red" onclick="tukar()">Tukarkan Semua</button></div><div class="card"><h3>✅ Check-in Harian</h3><button class="btn-yellow" onclick="klaim(1,'Check-in')">Check-in +1</button></div></div>
 
-<div id="pageDukung" class="hidden"><div class="card donasi"><h3>💛 Dukung PontiJodoh</h3><p>PontiJodoh gratis buat semua. Kalau mau bantu biaya server, boleh traktir kopi lewat PayPal atau QRIS. Makasih banyak!</p><br><h3>PayPal - noviarto noviarto</h3><img src="paypal.jpg"><br><a href="https://paypal.me/noviarto" target="_blank"><button class="btn-paypal">💙 Donasi via PayPal - paypal.me/noviarto</button></a><br><br><hr><br><h3>QRIS / DANA - Yopie, Rental</h3><p>Nomor DANA: <b>082151168714</b><br>Atas Nama: <b>Noviarto</b><br>NMID: ID1026632338822</p><br><img src="qris.jpg"><p style="font-size:13px;color:#aaa">Scan pakai DANA / GoPay / OVO / m-Banking</p><br><button class="btn-yellow" style="width:100%" onclick="alert('Transfer ke DANA: 082151168714 - Noviarto')">📱 Salin Nomor DANA</button></div><div class="card"><h3>Tentang Kami & Privasi</h3><p>PontiJodoh dikelola oleh Noviarto, anak Pontianak asli. Email: halo@pontijodoh.com</p><p style="font-size:13px">Kebijakan Privasi: Kami tidak membagikan data pribadi kamu tanpa izin. Pengguna minimal 18 tahun. Kami menggunakan Google AdSense untuk menampilkan iklan.</p></div></div>
+<div id="pageDukung" class="hidden"><div class="card"><h3>💛 Dukung PontiJodoh</h3><p>PontiJodoh gratis buat semua warga Pontianak. Kalau mau bantu biaya server, nanti kami buka donasi resmi. Makasih banyak udah pakai aplikasi ini!</p></div><div class="card"><h3>Tentang Kami & Privasi</h3><p>PontiJodoh dikelola dari Pontianak, Kalimantan Barat. Email: halo@pontijodoh.com</p><p style="font-size:13px">Kebijakan Privasi: Kami tidak membagikan data pribadi kamu tanpa izin. Pengguna minimal 18 tahun. Kami menggunakan Google AdSense untuk menampilkan iklan.</p></div></div>
 
-<div id="pageDompet" class="hidden"><div class="card"><h3>👤 Saya</h3><p>Nama: <b id="namaDompet">-</b><br>HP: <b id="hpDompet">-</b><br>PayPal: <b id="paypalDompet">-</b></p><br><h2>Saldo: Rp <span id="saldo2">0</span></h2><p>Koin: <b id="koin3">0</b></p><br><button class="btn-yellow" style="width:100%" onclick="tarik()">Tarik ke DANA</button><br><br><button class="btn-paypal" onclick="tarikPaypal()">💙 Tarik ke PayPal</button></div></div>
+<div id="pageDompet" class="hidden"><div class="card"><h3>👤 Saya</h3><p>Nama: <b id="namaDompet">-</b><br>HP: <b id="hpDompet">-</b></p><br><h2>Saldo: Rp <span id="saldo2">0</span></h2><p>Koin: <b id="koin3">0</b></p><br><button class="btn-yellow" style="width:100%" onclick="tarik()">Tarik ke DANA</button></div></div>
 
-<div class="nav"><div onclick="showTab('cuplikan')" id="navCuplikan">🎬<br>Cuplikan</div><div onclick="showTab('temukan')" id="navTemukan">🔍<br>Temukan</div><div onclick="showTab('home')" id="navHome" class="on">🏠<br>Home</div><div onclick="showTab('hadiah')" id="navHadiah">🎁<br>Hadiah</div><div onclick="showTab('dukung')" id="navDukung">💛<br>Dukung</div><div onclick="showTab('dompet')" id="navDompet">👤<br>Saya</div></div>
+<div class="nav"><div onclick="showTab('cuplikan')" id="navCuplikan">🎬<br>Video</div><div onclick="showTab('temukan')" id="navTemukan">🔍<br>Cari</div><div onclick="showTab('home')" id="navHome" class="on">🏠<br>Home</div><div onclick="showTab('hadiah')" id="navHadiah">🎁<br>Hadiah</div><div onclick="showTab('dukung')" id="navDukung">💛<br>Dukung</div><div onclick="showTab('dompet')" id="navDompet">👤<br>Saya</div></div>
 
-<div id="player" class="player"><div class="playerTop"><b id="playerTitle">Judul</b><button onclick="closePlayer()">✕ Tutup</button></div><video id="playerVideo" controls playsinline src="https://www.w3schools.com/html/mov_bbb.mp4"></video><div style="padding:14px;background:#111"><b id="playerJudul2">Judul</b><p id="playerDesc" style="font-size:13px;color:#aaa">Deskripsi</p></div><div class="epBox" id="epBox"></div><div style="padding:0 14px 18px;background:#111"><button class="btn-yellow" style="width:100%" onclick="klaim(50,'Nonton Film');closePlayer()">🪙 Klaim +50 Koin & Tutup</button><br><br><a href="https://www.youtube.com" target="_blank"><button class="btn-red">▶ Buka Film Asli di YouTube</button></a></div></div>
+<div id="player" class="player"><div class="playerTop"><b id="playerTitle">Judul</b><button onclick="closePlayer()">✕ Tutup</button></div><iframe id="playerVideo" width="100%" height="260" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><div style="padding:14px;background:#111"><b id="playerJudul2">Judul</b><p id="playerDesc" style="font-size:13px;color:#aaa">Deskripsi</p></div><div class="epBox" id="epBox"></div><div style="padding:0 14px 18px;background:#111"><button class="btn-yellow" style="width:100%" onclick="klaim(1,'Nonton Video');closePlayer()">🪙 Klaim +1 Koin & Tutup</button><br><br><a href="https://www.youtube.com" target="_blank"><button class="btn-red">▶ Buka Video Asli di YouTube</button></a></div></div>
 
 <script>
-let FILMS=[{id:1,title:'Suamiku CEO Dingin, Tapi Sayang Aku',genre:'CEO',eps:45,img:'https://image.tmdb.org/t/p/w533_and_h300_bestv2/uhOk2pBarbywiMOv8WRXPqFSO4N.jpg',desc:'CEO • 45 Eps'},{id:56,title:'Ratu Air Mata Korea',genre:'Korea',eps:16,img:'https://image.tmdb.org/t/p/w300_and_h450_bestv2//2VmM9Ryar9mPp4F4DaUVJnjA1d.jpg',desc:'Korea • 16 Eps'},{id:36,title:'Kaisar Dinasti Yang Dihina',genre:'Dinasti',eps:60,img:'https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=200',desc:'Dinasti • 60 Eps'}];
-let koin=parseInt(localStorage.getItem('ponti_koin')||'0'),saldo=parseInt(localStorage.getItem('ponti_saldo')||'0'),nama=localStorage.getItem('ponti_nama')||'',hp=localStorage.getItem('ponti_hp')||'',paypal=localStorage.getItem('ponti_paypal')||'';
+let FILMS=[
+{id:1,title:'Video Bermanfaat Hari Ini',genre:'Info',eps:1,img:'https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=200',desc:'Info • Tips • Hiburan',youtubeId:'aqz-KE-bpKQ'},
+{id:2,title:'Tips Jodoh & Rumah Tangga',genre:'Tips',eps:1,img:'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=200',desc:'Tips • Keluarga',youtubeId:'LXb3EKWsInQ'},
+{id:3,title:'Info Loker Pontianak',genre:'Loker',eps:1,img:'https://images.unsplash.com/photo-1521791136064-7986c2920216?w=200',desc:'Loker • Kerja',youtubeId:'jfKfPfyJRdk'}
+];
+let koin=parseInt(localStorage.getItem('ponti_koin')||'0'),saldo=parseInt(localStorage.getItem('ponti_saldo')||'0'),nama=localStorage.getItem('ponti_nama')||'',hp=localStorage.getItem('ponti_hp')||'';
 function save(){localStorage.setItem('ponti_koin',koin);localStorage.setItem('ponti_saldo',saldo);render();}
-function render(){document.getElementById('koinTop').innerText=koin;document.getElementById('koin2').innerText=koin;document.getElementById('koin3').innerText=koin;document.getElementById('saldo2').innerText=saldo.toLocaleString('id-ID');if(nama){document.getElementById('namaTop').innerText='Halo, '+nama;document.getElementById('namaDompet').innerText=nama;document.getElementById('hpDompet').innerText=hp;document.getElementById('paypalDompet').innerText=paypal||'-';}}
-function login(){let n=document.getElementById('inNama').value.trim(),h=document.getElementById('inHP').value.trim(),pp=document.getElementById('inPaypal').value.trim();if(!n||!h){alert('Isi Nama dan No HP dulu!');return;}nama=n;hp=h;paypal=pp;localStorage.setItem('ponti_nama',n);localStorage.setItem('ponti_hp',h);localStorage.setItem('ponti_paypal',pp);save();showTab('home');}
+function render(){document.getElementById('koinTop').innerText=koin;document.getElementById('koin2').innerText=koin;document.getElementById('koin3').innerText=koin;document.getElementById('saldo2').innerText=saldo.toLocaleString('id-ID');if(nama){document.getElementById('namaTop').innerText='Halo, '+nama;document.getElementById('namaDompet').innerText=nama;document.getElementById('hpDompet').innerText=hp;}}
+function login(){let n=document.getElementById('inNama').value.trim(),h=document.getElementById('inHP').value.trim();if(!n||!h){alert('Isi Nama dan No HP dulu!');return;}nama=n;hp=h;localStorage.setItem('ponti_nama',n);localStorage.setItem('ponti_hp',h);save();showTab('home');}
+function lihatDulu(){showTab('home');}
 function showTab(t){['pageHome','pageHadiah','pageDompet','pageCuplikan','pageTemukan','pageDukung'].forEach(id=>document.getElementById(id).classList.add('hidden'));document.getElementById('pageLogin').classList.add('hidden');let m={home:'pageHome',hadiah:'pageHadiah',dompet:'pageDompet',cuplikan:'pageCuplikan',temukan:'pageTemukan',dukung:'pageDukung'};document.getElementById(m[t]).classList.remove('hidden');['navHome','navHadiah','navDompet','navCuplikan','navTemukan','navDukung'].forEach(id=>document.getElementById(id).classList.remove('on'));let nm={home:'navHome',hadiah:'navHadiah',dompet:'navDompet',cuplikan:'navCuplikan',temukan:'navTemukan',dukung:'navDukung'};document.getElementById(nm[t]).classList.add('on');}
 function renderFilms(){let q=(document.getElementById('cariDrama').value||'').toLowerCase();let h='';FILMS.forEach(f=>{if(q&&!f.title.toLowerCase().includes(q))return;h+='<div class="drama"><img src="'+f.img+'"><div style="flex:1"><b>'+f.id+'. '+f.title+'</b><p>'+f.desc+'</p><button class="btn-yellow" style="margin-top:6px" onclick="playFilm('+f.id+',1)">▶ Nonton</button></div></div>';});document.getElementById('listDrama').innerHTML=h;document.getElementById('listCuplikan').innerHTML=h;}
-function playFilm(id,eps){let f=FILMS.find(x=>x.id==id);document.getElementById('playerTitle').innerText=f.title+' - Eps '+eps;document.getElementById('playerJudul2').innerText=f.title+' - Eps '+eps;document.getElementById('playerDesc').innerText=f.desc;let v=document.getElementById('playerVideo');v.poster=f.img;let eh='';for(let i=1;i<=5;i++){eh+='<button class="'+(i==eps?'on':'')+'" onclick="playFilm('+id+','+i+')">Eps '+i+'</button>';}document.getElementById('epBox').innerHTML=eh;document.getElementById('player').style.display='flex';v.play().catch(()=>{});}
-function closePlayer(){let v=document.getElementById('playerVideo');v.pause();document.getElementById('player').style.display='none';}
+function playFilm(id,eps){let f=FILMS.find(x=>x.id==id);document.getElementById('playerTitle').innerText=f.title;document.getElementById('playerJudul2').innerText=f.title;document.getElementById('playerDesc').innerText=f.desc;document.getElementById('playerVideo').src="https://www.youtube.com/embed/"+f.youtubeId;let eh='';for(let i=1;i<=1;i++){eh+='<button class="on">Video</button>';}document.getElementById('epBox').innerHTML=eh;document.getElementById('player').style.display='flex';}
+function closePlayer(){document.getElementById('playerVideo').src="";document.getElementById('player').style.display='none';}
 function klaim(j,m){koin+=j;save();alert('Dapat koin dari '+m+'!');}
-function nonton(){klaim(20,'Nonton Iklan');}
-function tukar(){if(koin<100){alert('Koin kurang! Minimal 100');return;}let rp=Math.floor(koin*0.1);saldo+=rp;koin=0;save();alert('Berhasil! Rp '+rp);}
-function tarik(){if(saldo<10000){alert('Saldo belum cukup! Minimal Rp 10.000');return;}alert('Pengajuan tarik Rp '+saldo+' ke DANA!');}
-function tarikPaypal(){if(saldo<16000){alert('Saldo belum cukup buat PayPal! Minimal $1');return;}alert('Pengajuan tarik ke PayPal: '+(paypal||'isi email dulu'));}
+function nonton(){klaim(1,'Nonton Iklan');}
+function tukar(){if(koin<1000){alert('Koin kurang! Minimal 1000 koin = Rp 1.000');return;}let rp=Math.floor(koin*1);saldo+=rp;koin=0;save();alert('Berhasil! Rp '+rp);}
+function tarik(){if(saldo<10000){alert('Saldo belum cukup! Minimal Rp 10.000');return;}alert('Pengajuan tarik Rp '+saldo+' ke DANA! Admin akan hubungi WA kamu.');}
 if(nama){document.getElementById('pageLogin').classList.add('hidden');showTab('home');}
 renderFilms();render();
 </script></body></html>
